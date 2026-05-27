@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  voltstore-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voltstore-container
+    image: voltstore-app:latest
+    ports:
+      - "9091:9091"
+    restart: always
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:h2:file:/app/data/voltstore_db;AUTO_SERVER=TRUE
+      - SERVER_PORT=9091
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
